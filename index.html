@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dirirsa Elemo - Author, storyteller &amp; cultural advocate from Minnesota. Sharing Oromo heritage, history &amp; wisdom.">
+  <meta name="keywords" content="Dirirsa Elemo, author, Oromo, Ethiopia, Minnesota, books, storyteller">
+  <meta property="og:title" content="Dirirsa Elemo — Personal Website">
+  <meta property="og:description" content="Discover the works and life story of Dirirsa Elemo, an acclaimed author &amp; cultural advocate.">
+  <meta property="og:image" content="https://res.cloudinary.com/dnleeurnm/image/upload/v1775208481/Messenger_creation_A634DDC6-7B2C-4D0C-83AD-F711752BB75B_mzgjpa.jpg">
+  <meta property="og:url" content="https://dirirsaelemo.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Dirirsa Elemo — Personal Website</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+html, body { height: 100%; margin: 0; }
+* { box-sizing: border-box; }
+.font-heading { font-family: 'Playfair Display', Georgia, serif; }
+.font-body { font-family: 'DM Sans', sans-serif; }
+.fade-in { animation: fadeIn 0.8s ease forwards; opacity: 0; }
+.fade-in-up { animation: fadeInUp 0.8s ease forwards; opacity: 0; }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.6s; }
+.nav-link { position: relative; }
+.nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #c9952c; transition: width 0.3s; }
+.nav-link:hover::after { width: 100%; }
+.hero-gradient { background: linear-gradient(135deg, #0a0f1a 0%, #142038 40%, #1a2d4a 70%, #0a0f1a 100%); }
+.gold-gradient { background: linear-gradient(135deg, #c9952c, #e8c36a, #c9952c); }
+.card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+.admin-sidebar { background: linear-gradient(180deg, #0a0f1a 0%, #142038 100%); }
+.toast { position: fixed; bottom: 24px; right: 24px; z-index: 9999; padding: 12px 24px; border-radius: 8px; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; transform: translateY(100px); opacity: 0; transition: all 0.4s ease; }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-success { background: #16a34a; }
+.toast-error { background: #dc2626; }
+.modal-overlay { background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
+.spinner { border: 3px solid rgba(255,255,255,0.2); border-top-color: #fff; border-radius: 50%; width: 20px; height: 20px; animation: spin 0.6s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.timeline-line { position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #c9952c, #e8c36a); }
+.timeline-dot { width: 12px; height: 12px; border-radius: 50%; background: #c9952c; border: 3px solid #1a2d4a; position: absolute; left: 15px; top: 4px; }
+</style>
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: { 50:'#e8ecf4', 100:'#c5cfe3', 200:'#9bafd0', 300:'#708fbd', 400:'#4a72ab', 500:'#2a5699', 600:'#1a2d4a', 700:'#142038', 800:'#0e1729', 900:'#0a0f1a' },
+        gold: { 50:'#fdf8eb', 100:'#f8ecc8', 200:'#f1d88f', 300:'#e8c36a', 400:'#d4a83a', 500:'#c9952c', 600:'#a87820', 700:'#855e18', 800:'#634612', 900:'#42300c' }
+      }
+    }
+  }
+}
+</script>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full font-body bg-white text-navy-800 overflow-auto">
+  <div id="app-wrapper" class="w-full h-full"><!-- TOAST -->
+   <div id="toast" class="toast"></div><!-- NAVIGATION -->
+   <nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-300" style="background:transparent;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20"><a href="#" onclick="navigateTo('home');return false;" class="font-heading text-xl sm:text-2xl font-bold text-white tracking-wide"> <span class="text-gold-400">D</span>irirsa <span class="text-gold-400">E</span>lemo </a> <button id="mobile-menu-btn" class="sm:hidden text-white" onclick="toggleMobileMenu()"> <i data-lucide="menu" class="w-6 h-6"></i> </button>
+     <div class="hidden sm:flex items-center gap-6"><a href="#" onclick="navigateTo('home');return false;" class="nav-link text-white/90 hover:text-gold-300 text-sm font-medium tracking-wide" data-i18n="nav_home">Home</a> <a href="#" onclick="navigateTo('about');return false;" class="nav-link text-white/90 hover:text-gold-300 text-sm font-medium tracking-wide" data-i18n="nav_about">About</a> <a href="#" onclick="navigateTo('heritage');return false;" class="nav-link text-white/90 hover:text-gold-300 text-sm font-medium tracking-wide" data-i18n="nav_heritage">Oromo Heritage</a> <a href="#" onclick="navigateTo('books');return false;" class="nav-link text-white/90 hover:text-gold-300 text-sm font-medium tracking-wide" data-i18n="nav_books">Books</a> <a href="#" onclick="navigateTo('history');return false;" class="nav-link text-white/90 hover:text-gold-300 text-sm font-medium tracking-wide" data-i18n="nav_story">Life Story</a> <a href="#" onclick="navigateTo('contact');return false;" class="nav-link text-white/90 hover:text-gold-300 text-sm font-medium tracking-wide" data-i18n="nav_contact">Contact</a> <select id="lang-select" onchange="changeLang(this.value)" class="bg-navy-900/50 text-gold-300 border border-gold-400/30 px-2 py-1.5 rounded text-xs font-medium hover:bg-navy-800/50 transition"> <option value="om">OM - Afaan Oromo</option> <option value="en">EN - English</option> <option value="am">AM - አማርኛ</option> </select> <a href="#" onclick="attemptAdminAccess();return false;" class="px-4 py-2 rounded-full text-xs font-semibold gold-gradient text-navy-900 hover:opacity-90 transition" data-i18n="nav_admin">Admin</a>
+     </div>
+    </div>
+    <div id="mobile-menu" class="hidden sm:hidden bg-navy-900/95 backdrop-blur px-4 pb-4"><a href="#" onclick="navigateTo('home');toggleMobileMenu();return false;" class="block py-3 text-white/90 border-b border-white/10" data-i18n="nav_home">Home</a> <a href="#" onclick="navigateTo('about');toggleMobileMenu();return false;" class="block py-3 text-white/90 border-b border-white/10" data-i18n="nav_about">About</a> <a href="#" onclick="navigateTo('heritage');toggleMobileMenu();return false;" class="block py-3 text-white/90 border-b border-white/10" data-i18n="nav_heritage">Oromo Heritage</a> <a href="#" onclick="navigateTo('books');toggleMobileMenu();return false;" class="block py-3 text-white/90 border-b border-white/10" data-i18n="nav_books">Books</a> <a href="#" onclick="navigateTo('history');toggleMobileMenu();return false;" class="block py-3 text-white/90 border-b border-white/10" data-i18n="nav_story">Life Story</a> <a href="#" onclick="navigateTo('contact');toggleMobileMenu();return false;" class="block py-3 text-white/90 border-b border-white/10" data-i18n="nav_contact">Contact</a>
+     <div class="py-3 border-b border-white/10 flex items-center gap-2">
+      <label class="text-white/60 text-xs font-semibold" data-i18n="language">Language:</label> <select onchange="changeLang(this.value)" class="bg-navy-800 text-gold-300 border border-gold-400/30 px-2 py-1 rounded text-xs"> <option value="om">Afaan Oromo</option> <option value="en">English</option> <option value="am">አማርኛ</option> </select>
+     </div><a href="#" onclick="attemptAdminAccess();toggleMobileMenu();return false;" class="block py-3 text-gold-400 font-semibold" data-i18n="nav_admin">Admin Dashboard</a>
+    </div>
+   </nav><!-- ========== HOME PAGE ========== -->
+   <section id="page-home" class="page-section"><!-- HERO -->
+    <div class="hero-gradient w-full relative overflow-hidden" style="min-height: 100%;">
+     <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-20 right-10 w-72 h-72 rounded-full" style="background:radial-gradient(circle, rgba(201,149,44,0.4), transparent 70%);"></div>
+      <div class="absolute bottom-10 left-10 w-96 h-96 rounded-full" style="background:radial-gradient(circle, rgba(26,45,74,0.6), transparent 70%);"></div>
+     </div>
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-16 relative z-10">
+      <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-16"><!-- Photo -->
+       <div class="fade-in flex-shrink-0">
+        <div class="relative">
+         <div class="absolute -inset-3 rounded-2xl gold-gradient opacity-30 blur-lg"></div><img src="https://res.cloudinary.com/dnleeurnm/image/upload/v1775208481/Messenger_creation_A634DDC6-7B2C-4D0C-83AD-F711752BB75B_mzgjpa.jpg" alt="Dirirsa Elemo" loading="lazy" class="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 object-cover rounded-2xl shadow-2xl border-2 border-gold-500/30" onerror="console.error('Image failed:',this.src);this.style.background='linear-gradient(135deg,#1a2d4a,#0a0f1a)';this.alt='Photo unavailable';">
+        </div>
+       </div><!-- Hero Text -->
+       <div class="text-center lg:text-left flex-1">
+        <p class="fade-in-up delay-1 text-gold-400 font-semibold text-sm sm:text-base tracking-widest uppercase mb-3" data-i18n="hero_badge">Author · Storyteller · Visionary</p>
+        <h1 id="hero-title" class="fade-in-up delay-2 font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4">Dirirsa Elemo</h1>
+        <p id="hero-subtitle" class="fade-in-up delay-3 text-lg sm:text-xl text-white/70 max-w-xl mb-6 leading-relaxed">Sharing stories, wisdom, and life experiences from the heart of the Oromo community — now based in Minnesota, America 🇺🇸</p>
+        <div class="fade-in-up delay-4 flex flex-wrap gap-4 justify-center lg:justify-start"><a href="#" onclick="navigateTo('books');return false;" class="px-8 py-3 rounded-full gold-gradient text-navy-900 font-bold text-sm hover:opacity-90 transition shadow-lg" data-i18n="btn_explore"> Explore Books </a> <a href="#" onclick="navigateTo('contact');return false;" class="px-8 py-3 rounded-full border-2 border-gold-500/50 text-gold-300 font-semibold text-sm hover:bg-gold-500/10 transition" data-i18n="btn_contact"> Get In Touch </a>
+        </div><!-- Social -->
+        <div class="fade-in-up delay-4 flex gap-4 mt-8 justify-center lg:justify-start"><a href="https://www.facebook.com/share/1CvyjZsVo5/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-gold-500 hover:text-navy-900 transition" title="Facebook">
+          <svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor">
+           <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg></a> <a href="https://www.facebook.com/share/1CvyjZsVo5/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-gold-500 hover:text-navy-900 transition" title="Twitter/X">
+          <svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor">
+           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </svg></a> <a href="https://www.facebook.com/share/1CvyjZsVo5/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-gold-500 hover:text-navy-900 transition" title="YouTube">
+          <svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor">
+           <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg></a> <a href="mailto:contact@dirirsaelemo.com" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-gold-500 hover:text-navy-900 transition" title="Email"> <i data-lucide="mail" class="w-4 h-4"></i> </a>
+        </div>
+       </div>
+      </div>
+     </div><!-- Scroll indicator -->
+     <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/40 animate-bounce"><i data-lucide="chevron-down" class="w-6 h-6"></i>
+     </div>
+    </div><!-- Quick About Preview -->
+    <div class="bg-white py-16 sm:py-24">
+     <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-gold-500 font-semibold text-sm tracking-widest uppercase mb-3" data-i18n="about_section_label">Welcome</p>
+      <h2 id="about-preview-heading" class="font-heading text-3xl sm:text-4xl font-bold text-navy-900 mb-6">A Life Dedicated to Sharing Knowledge</h2>
+      <p class="text-navy-600 text-lg leading-relaxed max-w-3xl mx-auto mb-8" data-i18n="about_intro">Dirirsa Elemo is an author and storyteller whose works bridge cultures, preserve history, and inspire communities. Based in Minnesota, USA, he continues to share the rich traditions and wisdom of the Oromo people with the world.</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-10">
+       <div class="card-hover bg-navy-50 rounded-xl p-6">
+        <div class="text-3xl font-heading font-bold text-gold-500" id="stat-books">
+         0
+        </div>
+        <div class="text-navy-600 text-sm mt-1" data-i18n="stat_books">
+         Books Published
+        </div>
+       </div>
+       <div class="card-hover bg-navy-50 rounded-xl p-6">
+        <div class="text-3xl font-heading font-bold text-gold-500" id="stat-years">
+         20+
+        </div>
+        <div class="text-navy-600 text-sm mt-1" data-i18n="stat_years">
+         Years Writing
+        </div>
+       </div>
+       <div class="card-hover bg-navy-50 rounded-xl p-6">
+        <div class="text-3xl font-heading font-bold text-gold-500">
+         🇺🇸
+        </div>
+        <div class="text-navy-600 text-sm mt-1" data-i18n="stat_location">
+         Minnesota, USA
+        </div>
+       </div>
+       <div class="card-hover bg-navy-50 rounded-xl p-6">
+        <div class="text-3xl font-heading font-bold text-gold-500">
+         ∞
+        </div>
+        <div class="text-navy-600 text-sm mt-1" data-i18n="stat_stories">
+         Stories to Tell
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ========== ABOUT PAGE ========== -->
+   <section id="page-about" class="page-section hidden">
+    <div class="hero-gradient pt-28 pb-16">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-gold-400 text-sm tracking-widest uppercase mb-3">Get to Know</p>
+      <h1 id="about-heading-el" class="font-heading text-4xl sm:text-5xl font-bold text-white mb-4">About Dirirsa</h1>
+     </div>
+    </div>
+    <div class="bg-white py-16">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="prose prose-lg max-w-none text-navy-700 leading-relaxed space-y-6">
+       <p>Dirirsa Elemo is a passionate author, historian, and cultural advocate whose life's mission is to preserve and share the rich heritage of the Oromo people. Originally from Ethiopia, Dirirsa now calls Minnesota, America home, where he continues his literary work and community engagement.</p>
+       <p>Through his books and storytelling, Dirirsa bridges the gap between generations and cultures, ensuring that the wisdom, traditions, and stories of his people are never lost. His works cover a wide range of topics — from historical accounts to personal narratives that inspire and educate.</p>
+       <p>Beyond writing, Dirirsa is an active member of his community, mentoring young writers and participating in cultural events that celebrate Oromo heritage. His dedication to preserving cultural identity while embracing a new home in America makes him a unique and important voice in the literary world.</p>
+      </div>
+      <div class="mt-12 grid sm:grid-cols-2 gap-6">
+       <div class="bg-navy-50 rounded-xl p-6 border-l-4 border-gold-500">
+        <h3 class="font-heading font-bold text-navy-900 mb-2">📍 Location</h3>
+        <p class="text-navy-600">Minnesota, United States 🇺🇸</p>
+       </div>
+       <div class="bg-navy-50 rounded-xl p-6 border-l-4 border-gold-500">
+        <h3 class="font-heading font-bold text-navy-900 mb-2">✍️ Passion</h3>
+        <p class="text-navy-600">Writing, Storytelling, Cultural Preservation</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ========== OROMO HERITAGE PAGE ========== -->
+   <section id="page-heritage" class="page-section hidden">
+    <!-- Hero with symbolic image -->
+    <div class="relative overflow-hidden" style="min-height: 70vh; background: linear-gradient(135deg, #0a0f1a 0%, #142038 40%, #1a2d4a 70%, #0a0f1a 100%);">
+     <!-- Background Image: Abbaa Gadaa Assembly under Odaa Tree -->
+     <div class="absolute inset-0 flex items-center justify-center">
+      <img src="https://images.unsplash.com/photo-1488715995116-d91458457b7b?w=1200&amp;h=800&amp;fit=crop" alt="Oromo community gathering" class="w-3/4 h-3/4 object-contain" loading="lazy" onerror="console.error('Image failed:',this.src);this.style.display='none';"> <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_the_Oromo_People.svg/800px-Flag_of_the_Oromo_People.svg.png" alt="Oromo Flag" class="absolute top-8 right-8 w-32 opacity-25 z-10" loading="lazy" onerror="console.error('Flag failed:',this.src);this.style.display='none';">
+     </div><!-- Overlay gradient for text readability -->
+     <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/70 to-black/85"></div>
+     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 relative z-20 text-center flex flex-col items-center justify-center h-full">
+      <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-6 py-2 rounded-full mb-6">
+       <span class="text-2xl">🌳</span> <span class="text-gold-300 font-medium">Under the Odaa Tree</span>
+      </div>
+      <h1 id="heritage-heading-el" class="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">Oromo Heritage &amp; Wisdom</h1>
+      <p class="max-w-2xl mx-auto text-xl text-white/90 leading-relaxed mb-10">Where the Abbaa Gadaa and elders gather under the sacred Odaa Tree — the living symbol of democracy, justice, and unity in the Gadaa System.</p>
+      <div class="flex justify-center gap-4"><a href="#" onclick="document.getElementById('heritage-list').scrollIntoView({behavior:'smooth'});return false;" class="px-8 py-4 rounded-full gold-gradient text-navy-900 font-bold text-lg shadow-xl hover:opacity-90 transition">Explore Our Heritage</a>
+      </div>
+     </div><!-- Scroll indicator -->
+     <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/60 animate-bounce"><i data-lucide="chevron-down" class="w-8 h-8"></i>
+     </div>
+    </div>
+    <div class="bg-white py-12">
+     <div class="max-w-5xl mx-auto px-4 sm:px-6"><!-- Intro Text -->
+      <p id="heritage-intro" class="text-center text-navy-600 text-lg max-w-3xl mx-auto mb-12 leading-relaxed">Afaan Oromo (the Oromo language) carries centuries of wisdom, history, and cultural identity. Through his work as a cultural advocate, Dirirsa Elemo has dedicated his life to ensuring that these traditions are preserved, celebrated, and passed down to future generations.</p><!-- Dynamic Heritage Content -->
+      <div id="heritage-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12"></div>
+      <div id="heritage-empty" class="text-center py-20 text-navy-400"><i data-lucide="landmark" class="w-16 h-16 mx-auto mb-4 opacity-50"></i>
+       <p class="text-xl font-heading" data-i18n="heritage_empty">No heritage entries yet</p>
+       <p class="text-sm" data-i18n="heritage_empty_hint">Use Admin Dashboard to add Oromo culture &amp; history.</p>
+      </div><!-- Cultural Pillars -->
+      <div class="grid sm:grid-cols-2 gap-8 mt-16">
+       <div class="bg-navy-50 rounded-xl p-6">
+        <h3 class="font-heading text-lg font-bold text-navy-900 mb-3">📚 Cultural Preservation</h3>
+        <p class="text-navy-600 text-sm leading-relaxed" data-i18n="heritage_pillar_1">Through his books and writings, Dirirsa documents and celebrates Oromo traditions, ensuring that knowledge and wisdom are preserved for future generations.</p>
+       </div>
+       <div class="bg-navy-50 rounded-xl p-6">
+        <h3 class="font-heading text-lg font-bold text-navy-900 mb-3">🤝 Community Engagement</h3>
+        <p class="text-navy-600 text-sm leading-relaxed" data-i18n="heritage_pillar_2">Dirirsa actively mentors young Oromo writers and participates in cultural events that celebrate and strengthen the Oromo community.</p>
+       </div>
+       <div class="bg-navy-50 rounded-xl p-6">
+        <h3 class="font-heading text-lg font-bold text-navy-900 mb-3">🌍 Bridge Between Cultures</h3>
+        <p class="text-navy-600 text-sm leading-relaxed" data-i18n="heritage_pillar_3">Based in Minnesota, Dirirsa brings Oromo heritage to a global audience, fostering cross-cultural understanding and respect.</p>
+       </div>
+       <div class="bg-navy-50 rounded-xl p-6">
+        <h3 class="font-heading text-lg font-bold text-navy-900 mb-3">💡 Storytelling as Legacy</h3>
+        <p class="text-navy-600 text-sm leading-relaxed" data-i18n="heritage_pillar_4">Through narrative and dialogue, Dirirsa helps people understand the depth, beauty, and resilience of Oromo culture and its people.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ========== BOOKS PAGE ========== -->
+   <section id="page-books" class="page-section hidden">
+    <div class="hero-gradient pt-28 pb-16">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-gold-400 text-sm tracking-widest uppercase mb-3">Library</p>
+      <h1 class="font-heading text-4xl sm:text-5xl font-bold text-white mb-4">Books &amp; Publications</h1>
+      <p class="text-white/60 text-lg">Explore the works of Dirirsa Elemo</p>
+     </div>
+    </div>
+    <div class="bg-white py-16">
+     <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div id="books-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Books populated by data -->
+      </div>
+      <div id="books-empty" class="text-center py-16 text-navy-400"><i data-lucide="book-open" class="w-16 h-16 mx-auto mb-4 opacity-50"></i>
+       <p class="text-xl font-heading">No books added yet</p>
+       <p class="mt-2 text-sm">Use the Admin Dashboard to add books.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- ========== LIFE STORY PAGE ========== -->
+   <section id="page-history" class="page-section hidden">
+    <div class="hero-gradient pt-28 pb-16">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-gold-400 text-sm tracking-widest uppercase mb-3">Journey</p>
+      <h1 class="font-heading text-4xl sm:text-5xl font-bold text-white mb-4">Life Story</h1>
+     </div>
+    </div>
+    <div class="bg-white py-16">
+     <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div id="history-list" class="relative pl-12 space-y-10">
+       <div class="timeline-line"></div>
+      </div>
+      <div id="history-empty" class="text-center py-16 text-navy-400"><i data-lucide="clock" class="w-16 h-16 mx-auto mb-4 opacity-50"></i>
+       <p class="text-xl font-heading">No life events added yet</p>
+       <p class="mt-2 text-sm">Use the Admin Dashboard to add life story entries.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- ========== CONTACT PAGE ========== -->
+   <section id="page-contact" class="page-section hidden">
+    <div class="hero-gradient pt-28 pb-16">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-gold-400 text-sm tracking-widest uppercase mb-3">Reach Out</p>
+      <h1 class="font-heading text-4xl sm:text-5xl font-bold text-white mb-4">Contact</h1>
+     </div>
+    </div>
+    <div class="bg-white py-16">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-2 gap-12">
+       <div>
+        <h2 class="font-heading text-2xl font-bold text-navy-900 mb-6">Get In Touch</h2>
+        <form id="contact-form" class="space-y-5" onsubmit="handleContactSubmit(event)">
+         <div><label for="cf-name" class="block text-sm font-medium text-navy-700 mb-1">Your Name</label> <input type="text" id="cf-name" required class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition text-navy-800">
+         </div>
+         <div><label for="cf-email" class="block text-sm font-medium text-navy-700 mb-1">Email Address</label> <input type="email" id="cf-email" required class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition text-navy-800">
+         </div>
+         <div><label for="cf-message" class="block text-sm font-medium text-navy-700 mb-1">Message</label> <textarea id="cf-message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition text-navy-800 resize-none"></textarea>
+         </div><button type="submit" id="contact-submit-btn" class="w-full py-3 rounded-lg gold-gradient text-navy-900 font-bold hover:opacity-90 transition"> Send Message </button>
+        </form>
+       </div>
+       <div class="space-y-6">
+        <h2 class="font-heading text-2xl font-bold text-navy-900 mb-6">Contact Information</h2>
+        <div class="flex items-start gap-4 p-4 bg-navy-50 rounded-xl">
+         <div class="w-10 h-10 rounded-full bg-gold-100 flex items-center justify-center flex-shrink-0"><i data-lucide="user" class="w-5 h-5 text-gold-600"></i>
+         </div>
+         <div>
+          <p class="font-semibold text-navy-900">Dirirsa Elemo</p>
+          <p class="text-navy-500 text-sm">Author &amp; Cultural Advocate</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 bg-navy-50 rounded-xl">
+         <div class="w-10 h-10 rounded-full bg-gold-100 flex items-center justify-center flex-shrink-0"><i data-lucide="map-pin" class="w-5 h-5 text-gold-600"></i>
+         </div>
+         <div>
+          <p class="font-semibold text-navy-900">Location</p>
+          <p class="text-navy-500 text-sm">Minnesota, United States 🇺🇸</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 bg-navy-50 rounded-xl">
+         <div class="w-10 h-10 rounded-full bg-gold-100 flex items-center justify-center flex-shrink-0"><i data-lucide="mail" class="w-5 h-5 text-gold-600"></i>
+         </div>
+         <div>
+          <p class="font-semibold text-navy-900">Email</p>
+          <p id="contact-email-display" class="text-navy-500 text-sm">contact@dirirsaelemo.com</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-4 p-4 bg-navy-50 rounded-xl">
+         <div class="w-10 h-10 rounded-full bg-gold-100 flex items-center justify-center flex-shrink-0">
+          <svg width="20" height="20" viewbox="0 0 24 24" fill="#a87820">
+           <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+          </svg>
+         </div>
+         <div>
+          <p class="font-semibold text-navy-900">Facebook</p><a href="https://www.facebook.com/share/1CvyjZsVo5/" target="_blank" rel="noopener noreferrer" class="text-gold-600 hover:text-gold-700 text-sm underline">Follow on Facebook</a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ========== ADMIN DASHBOARD ========== -->
+   <section id="page-admin" class="page-section hidden">
+    <div class="hero-gradient pt-28 pb-8">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-gold-400 text-sm tracking-widest uppercase mb-2">Manage</p>
+      <h1 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-2">Admin Dashboard</h1>
+      <p class="text-white/50 text-sm">Add books, life history entries, and manage content</p>
+     </div>
+    </div>
+    <div class="bg-navy-50 py-8" style="min-height:60%;">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6"><!-- Admin Tabs -->
+      <div class="flex gap-2 mb-8 overflow-x-auto pb-2"><button onclick="setAdminTab('books')" id="admin-tab-books" class="admin-tab px-6 py-2.5 rounded-full text-sm font-semibold transition whitespace-nowrap bg-gold-500 text-navy-900">📚 Books</button> <button onclick="setAdminTab('heritage')" id="admin-tab-heritage" class="admin-tab px-6 py-2.5 rounded-full text-sm font-semibold transition whitespace-nowrap bg-white text-navy-600 hover:bg-gold-100">🏛️ Heritage</button> <button onclick="setAdminTab('history')" id="admin-tab-history" class="admin-tab px-6 py-2.5 rounded-full text-sm font-semibold transition whitespace-nowrap bg-white text-navy-600 hover:bg-gold-100">📜 Life Story</button> <button onclick="setAdminTab('messages')" id="admin-tab-messages" class="admin-tab px-6 py-2.5 rounded-full text-sm font-semibold transition whitespace-nowrap bg-white text-navy-600 hover:bg-gold-100">💬 Messages</button>
+      </div><!-- BOOKS ADMIN -->
+      <div id="admin-panel-books" class="admin-panel">
+       <div class="bg-white rounded-2xl shadow-sm p-6 sm:p-8 mb-6">
+        <h2 class="font-heading text-xl font-bold text-navy-900 mb-6">Add New Book</h2>
+        <form id="book-form" onsubmit="handleBookSubmit(event)" class="space-y-4">
+         <div class="grid sm:grid-cols-2 gap-4">
+          <div><label for="book-title" class="block text-sm font-medium text-navy-700 mb-1">Book Title</label> <input type="text" id="book-title" required class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition">
+          </div>
+          <div><label for="book-category" class="block text-sm font-medium text-navy-700 mb-1">Category</label> <input type="text" id="book-category" placeholder="e.g. History, Fiction" class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition">
+          </div>
+         </div>
+         <div><label for="book-desc" class="block text-sm font-medium text-navy-700 mb-1">Description</label> <textarea id="book-desc" rows="3" required class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition resize-none"></textarea>
+         </div>
+         <div><label for="book-date" class="block text-sm font-medium text-navy-700 mb-1">Publish Date</label> <input type="text" id="book-date" placeholder="e.g. 2024" class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition">
+         </div><button type="submit" id="book-submit-btn" class="px-8 py-3 rounded-lg gold-gradient text-navy-900 font-bold hover:opacity-90 transition"> Add Book </button>
+        </form>
+       </div>
+       <div id="admin-books-list" class="space-y-3"></div>
+      </div><!-- HERITAGE ADMIN -->
+      <div id="admin-panel-heritage" class="admin-panel hidden">
+       <div class="bg-white rounded-2xl shadow-sm p-6 sm:p-8 mb-6">
+        <h2 class="font-heading text-xl font-bold text-navy-900 mb-6">Add Heritage Entry</h2>
+        <form id="heritage-form" onsubmit="handleHeritageSubmit(event)" class="space-y-4">
+         <div class="grid sm:grid-cols-2 gap-4">
+          <div><label for="heritage-title" class="block text-sm font-medium text-navy-700 mb-1">Title</label> <input type="text" id="heritage-title" required class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition">
+          </div>
+          <div><label for="heritage-category" class="block text-sm font-medium text-navy-700 mb-1">Category</label> <input type="text" id="heritage-category" placeholder="e.g. Proverb, Tradition, History" class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition">
+          </div>
+         </div>
+         <div><label for="heritage-desc" class="block text-sm font-medium text-navy-700 mb-1">Description</label> <textarea id="heritage-desc" rows="4" required class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition resize-none"></textarea>
+         </div>
+         <div><label for="heritage-date" class="block text-sm font-medium text-navy-700 mb-1">Period / Date</label> <input type="text" id="heritage-date" placeholder="e.g. Ancient, Contemporary" class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition">
+         </div><button type="submit" id="heritage-submit-btn" class="px-8 py-3 rounded-lg gold-gradient text-navy-900 font-bold hover:opacity-90 transition"> Add Entry </button>
+        </form>
+       </div>
+       <div id="admin-heritage-list" class="space-y-3"></div>
+      </div>
+      <div id="admin-panel-history" class="admin-panel hidden">
+       <div class="bg-white rounded-2xl shadow-sm p-6 sm:p-8 mb-6">
+        <h2 class="font-heading text-xl font-bold text-navy-900 mb-6">Add Life Story Entry</h2>
+        <form id="history-form" onsubmit="handleHistorySubmit(event)" class="space-y-4">
+         <div class="grid sm:grid-cols-2 gap-4">
+          <div><label for="hist-title" class="block text-sm font-medium text-navy-700 mb-1">Event Title</label> <input type="text" id="hist-title" required class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition">
+          </div>
+          <div><label for="hist-date" class="block text-sm font-medium text-navy-700 mb-1">Year / Period</label> <input type="text" id="hist-date" placeholder="e.g. 1985" class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition">
+          </div>
+         </div>
+         <div><label for="hist-content" class="block text-sm font-medium text-navy-700 mb-1">Story Content</label> <textarea id="hist-content" rows="4" required class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition resize-none"></textarea>
+         </div><button type="submit" id="hist-submit-btn" class="px-8 py-3 rounded-lg gold-gradient text-navy-900 font-bold hover:opacity-90 transition"> Add Entry </button>
+        </form>
+       </div>
+       <div id="admin-history-list" class="space-y-3"></div>
+      </div><!-- MESSAGES ADMIN -->
+      <div id="admin-panel-messages" class="admin-panel hidden">
+       <h2 class="font-heading text-xl font-bold text-navy-900 mb-6">Contact Messages</h2>
+       <div id="admin-messages-list" class="space-y-3"></div>
+       <div id="messages-empty" class="bg-white rounded-2xl p-8 text-center text-navy-400"><i data-lucide="inbox" class="w-12 h-12 mx-auto mb-3 opacity-50"></i>
+        <p>No messages yet</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer id="main-footer" class="bg-navy-900 text-white/60 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+     <p class="font-heading text-lg text-white mb-2"><span class="text-gold-400">Dirirsa</span> Elemo</p>
+     <p class="text-sm mb-4">Author · Minnesota, USA 🇺🇸</p>
+     <div class="flex justify-center gap-4 mb-4"><a href="https://www.facebook.com/share/1CvyjZsVo5/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition">
+       <svg width="18" height="18" viewbox="0 0 24 24" fill="currentColor">
+        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+       </svg></a>
+     </div>
+     <p class="text-xs text-white/30">© 2025 Dirirsa Elemo. All rights reserved.</p>
+    </div>
+   </footer><!-- DELETE CONFIRM MODAL -->
+   <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
+    <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-sm mx-4 shadow-2xl text-center">
+     <div class="w-14 h-14 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4"><i data-lucide="trash-2" class="w-7 h-7 text-red-500"></i>
+     </div>
+     <h3 class="font-heading text-lg font-bold text-navy-900 mb-2">Delete Item?</h3>
+     <p class="text-navy-500 text-sm mb-6">This action cannot be undone.</p>
+     <div class="flex gap-3"><button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-lg border border-navy-200 text-navy-600 font-medium hover:bg-navy-50 transition">Cancel</button> <button id="confirm-delete-btn" class="flex-1 py-2.5 rounded-lg bg-red-500 text-white font-medium hover:bg-red-600 transition">Delete</button>
+     </div>
+    </div>
+   </div>
+  </div><!-- ADMIN LOGIN MODAL -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay">
+   <div class="bg-white rounded-2xl p-8 max-w-sm mx-4 shadow-2xl">
+    <div class="text-center mb-6">
+     <div class="w-16 h-16 rounded-full bg-gold-100 flex items-center justify-center mx-auto mb-4"><i data-lucide="lock" class="w-8 h-8 text-gold-600"></i>
+     </div>
+     <h2 class="font-heading text-2xl font-bold text-navy-900">Admin Access</h2>
+     <p class="text-navy-500 text-sm mt-1">Enter your password to continue</p>
+    </div>
+    <div class="space-y-4">
+     <div><input type="password" id="admin-password-input" placeholder="Enter admin password" class="w-full px-4 py-3 rounded-lg border border-navy-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition text-navy-800">
+     </div>
+     <div id="admin-error-msg" class="hidden bg-red-50 text-red-600 text-sm p-3 rounded-lg"></div><button onclick="verifyAdminPassword()" class="w-full py-3 rounded-lg gold-gradient text-navy-900 font-bold hover:opacity-90 transition">Unlock Dashboard</button> <button onclick="closeAdminLogin()" class="w-full py-3 rounded-lg border border-navy-200 text-navy-600 font-medium hover:bg-navy-50 transition">Cancel</button>
+    </div>
+   </div>
+  </div>
+  <script>
+// ===== MULTILINGUAL TRANSLATIONS =====
+let currentLang = 'en';
+
+const translations = {
+  en: {
+    nav_home: 'Home',
+    nav_about: 'About',
+    nav_heritage: 'Oromo Heritage',
+    nav_books: 'Books',
+    nav_story: 'Life Story',
+    nav_contact: 'Contact',
+    nav_admin: 'Admin',
+    language: 'Language',
+    hero_badge: 'Author · Storyteller · Visionary',
+    btn_explore: 'Explore Books',
+    btn_contact: 'Get In Touch',
+    about_section_label: 'Welcome',
+    about_intro: 'Dirirsa Elemo is an author and storyteller whose works bridge cultures, preserve history, and inspire communities. Based in Minnesota, USA, he continues to share the rich traditions and wisdom of the Oromo people with the world.',
+    stat_books: 'Books Published',
+    stat_years: 'Years Writing',
+    stat_location: 'Minnesota, USA',
+    stat_stories: 'Stories to Tell',
+    heritage_label: 'Wisdom & Culture',
+    heritage_subtitle: 'Preserving the traditions and knowledge of the Oromo people',
+    heritage_empty: 'No heritage entries yet',
+    heritage_empty_hint: 'Use Admin Dashboard to add Oromo culture & history.',
+    heritage_pillar_1: 'Through his books and writings, Dirirsa documents and celebrates Oromo traditions, ensuring that knowledge and wisdom are preserved for future generations.',
+    heritage_pillar_2: 'Dirirsa actively mentors young Oromo writers and participates in cultural events that celebrate and strengthen the Oromo community.',
+    heritage_pillar_3: 'Based in Minnesota, Dirirsa brings Oromo heritage to a global audience, fostering cross-cultural understanding and respect.',
+    heritage_pillar_4: 'Through narrative and dialogue, Dirirsa helps people understand the depth, beauty, and resilience of Oromo culture and its people.',
+    contact_heading: 'Get In Touch',
+    contact_info_heading: 'Contact Information',
+    contact_name_label: 'Your Name',
+    contact_email_label: 'Email Address',
+    contact_msg_label: 'Message',
+    contact_submit: 'Send Message',
+    contact_owner: 'Dirirsa Elemo',
+    contact_owner_title: 'Author & Cultural Advocate',
+    contact_location: 'Location',
+    contact_location_value: 'Minnesota, United States 🇺🇸',
+    contact_email: 'Email',
+    contact_facebook: 'Facebook',
+    contact_follow: 'Follow on Facebook',
+    book_heading: 'Books & Publications',
+    book_subtitle: 'Explore the works of Dirirsa Elemo',
+    book_empty: 'No books added yet',
+    book_empty_hint: 'Use the Admin Dashboard to add books.',
+    history_heading: 'Life Story',
+    history_subtitle: 'A journey through time',
+    history_empty: 'No life events added yet',
+    history_empty_hint: 'Use the Admin Dashboard to add life story entries.',
+    admin_heading: 'Admin Dashboard',
+    admin_subtitle: 'Add books, life history entries, and manage content',
+    admin_books_tab: '📚 Books',
+    admin_heritage_tab: '🏛️ Heritage',
+    admin_history_tab: '📜 Life Story',
+    admin_messages_tab: '💬 Messages',
+    admin_add_book: 'Add New Book',
+    admin_book_title: 'Book Title',
+    admin_book_category: 'Category',
+    admin_book_desc: 'Description',
+    admin_book_date: 'Publish Date',
+    admin_book_submit: 'Add Book',
+    admin_add_heritage: 'Add Heritage Entry',
+    admin_heritage_title: 'Title',
+    admin_heritage_category: 'Category',
+    admin_heritage_desc: 'Description',
+    admin_heritage_date: 'Period / Date',
+    admin_heritage_submit: 'Add Entry',
+    admin_add_history: 'Add Life Story Entry',
+    admin_hist_title: 'Event Title',
+    admin_hist_date: 'Year / Period',
+    admin_hist_content: 'Story Content',
+    admin_hist_submit: 'Add Entry',
+    admin_messages: 'Contact Messages',
+    admin_msg_empty: 'No messages yet',
+    delete_confirm: 'Delete Item?',
+    delete_warning: 'This action cannot be undone.',
+    delete_cancel: 'Cancel',
+    delete_confirm_btn: 'Delete',
+    toast_book_added: 'Book added!',
+    toast_book_error: 'Failed to add book.',
+    toast_heritage_added: 'Heritage entry added!',
+    toast_heritage_error: 'Failed to add heritage entry.',
+    toast_hist_added: 'Entry added!',
+    toast_hist_error: 'Failed to add entry.',
+    toast_msg_sent: 'Message sent! Thank you.',
+    toast_msg_error: 'Failed to send.',
+    toast_deleted: 'Deleted.',
+    toast_deleted_error: 'Failed to delete.',
+    toast_limit: 'Storage limit reached. Delete some items first.',
+    footer_year: '© 2025 Dirirsa Elemo. All rights reserved.'
+  },
+  om: {
+    nav_home: 'Mana',
+    nav_about: 'Waa\'ee',
+    nav_heritage: 'Haala Oromo',
+    nav_books: 'Kitaabota',
+    nav_story: 'Seenaa Jireenyaa',
+    nav_contact: 'Quunnamtii',
+    nav_admin: 'Admin',
+    language: 'Af hagé',
+    hero_badge: 'Barreessaa · Hiikessa Seenaa · Gidduu Jidha',
+    btn_explore: 'Kitaabota Mul\'anna',
+    btn_contact: 'Walaaqaa Akka Nuu Gala\'uu',
+    about_section_label: 'Baga Nagaa',
+    about_intro: 'Dirirsa Elemo jira barreessaa fi hiikessa seenaa kan hojii isaatti haala giddu qabata, seenaa kan eegga, fi ummaata kan kakaasa. Naannoo Minnesota, Ameerika keessa jiruu, inni ammallee haala duraa fi ogummaa saba Oromo waliin ummata adda addaatti qooda jira.',
+    stat_books: 'Kitaaba Barreeffame',
+    stat_years: 'Waggaa Barreessa',
+    stat_location: 'Minnesota, USA',
+    stat_stories: 'Seenaa Hedduu',
+    heritage_label: 'Ogummaa & Haala',
+    heritage_subtitle: 'Haala duraa fi ogummaa saba Oromo eeguu',
+    heritage_empty: 'Waa\'ee haala hin jiru ammaa',
+    heritage_empty_hint: 'Admin Dashboard fayyadamuun haala & seenaa dabaluu dandeessita.',
+    heritage_pillar_1: 'Kitaabota fi barreessoota isaatti, Dirirsa haala Oromo mul\'anna fi jajataa, ogummaa fi odeeffannoo gidduu barachuuf.' ,
+    heritage_pillar_2: 'Dirirsa baratuu Oromo haaraa barsiisuu fi taatee haala kan kaasan keessatti jajata.',
+    heritage_pillar_3: 'Minnesota keessa jiruu, Dirirsa haala Oromo ummaata adda addaatti fida, hubannoo waliin-giddu.',
+    heritage_pillar_4: 'Seenaa fi dubbisuu irraa, Dirirsa namoonni jechaa, miira, fi jabaannaa saba Oromo hubachuuf gargara.',
+    contact_heading: 'Walaaqaa Akka Nuu Gala\'uu',
+    contact_info_heading: 'Walaaquu Quunnamtii',
+    contact_name_label: 'Maqaa Kee',
+    contact_email_label: 'Teessoo Iimeelii',
+    contact_msg_label: 'Nageenyi',
+    contact_submit: 'Nageenyi Ergi',
+    contact_owner: 'Dirirsa Elemo',
+    contact_owner_title: 'Barreessaa & Abbaa Haala Saba',
+    contact_location: 'Iddoo',
+    contact_location_value: 'Minnesota, United States 🇺🇸',
+    contact_email: 'Iimeelii',
+    contact_facebook: 'Facebook',
+    contact_follow: 'Facebook keessa Haa\'aa',
+    book_heading: 'Kitaabota & Alaaleessa',
+    book_subtitle: 'Hojii Dirirsa Elemo mul\'anna',
+    book_empty: 'Kitaaba hin jiru haaf\'uudhaan',
+    book_empty_hint: 'Admin Dashboard fayyadamuun kitaabota dabaluu dandeessita.',
+    history_heading: 'Seenaa Jireenyaa',
+    history_subtitle: 'Karaa lokaalii kaavaa',
+    history_empty: 'Taatee kan hin jiru ammaa',
+    history_empty_hint: 'Admin Dashboard fayyadamuun seenaa dabaluu dandeessita.',
+    admin_heading: 'Dashboard Admin',
+    admin_subtitle: 'Kitaabota, seenaa jireenyaa, fi waamuura bulchaa',
+    admin_books_tab: '📚 Kitaabota',
+    admin_heritage_tab: '🏛️ Haala',
+    admin_history_tab: '📜 Seenaa Jireenyaa',
+    admin_messages_tab: '💬 Nageenyaa',
+    admin_add_book: 'Kitaaba Haaraa Dabal',
+    admin_book_title: 'Maqaa Kitaabaa',
+    admin_book_category: 'Kudurra',
+    admin_book_desc: 'Hiikessa',
+    admin_book_date: 'Guyyaa Barreeffama',
+    admin_book_submit: 'Kitaaba Dabal',
+    admin_add_heritage: 'Waa\'ee Haala Haaraa Dabal',
+    admin_heritage_title: 'Maqaa',
+    admin_heritage_category: 'Kudurra',
+    admin_heritage_desc: 'Hiikessa',
+    admin_heritage_date: 'Yeroo / Guyyaa',
+    admin_heritage_submit: 'Waa\'ee Dabal',
+    admin_add_history: 'Waa\'ee Jireenyaa Haaraa Dabal',
+    admin_hist_title: 'Maqaa Taatee',
+    admin_hist_date: 'Waggaa / Yeroo',
+    admin_hist_content: 'Giddo Seenaa',
+    admin_hist_submit: 'Waa\'ee Dabal',
+    admin_messages: 'Nageenyaa Quunnamtii',
+    admin_msg_empty: 'Nageenyi hin jiru',
+    delete_confirm: 'Waa\'ee Haqi?',
+    delete_warning: 'Hojiin kun duubumaa hin deebi\'u.',
+    delete_cancel: 'Haqi',
+    delete_confirm_btn: 'Haqi',
+    toast_book_added: 'Kitaaba dabaalle!',
+    toast_book_error: 'Kitaaba dabaluu dhabu.',
+    toast_heritage_added: 'Waa\'ee haala dabaalle!',
+    toast_heritage_error: 'Waa\'ee haala dabaluu dhabu.',
+    toast_hist_added: 'Waa\'ee dabaalle!',
+    toast_hist_error: 'Waa\'ee dabaluu dhabu.',
+    toast_msg_sent: 'Nageenyi erge! Galatoomaa.',
+    toast_msg_error: 'Nageenyi erguun dhabu.',
+    toast_deleted: 'Haqiffe.',
+    toast_deleted_error: 'Haquumsuu dhabu.',
+    toast_limit: 'Karaa kunnamtii guute. Waa\'ee tokko haqi.',
+    footer_year: '© 2025 Dirirsa Elemo. Miira guutuu eegame.'
+  },
+  am: {
+    nav_home: 'ቤት',
+    nav_about: 'ስለ እኛ',
+    nav_heritage: 'የኦሮሞ heritage',
+    nav_books: 'መጻሕፍት',
+    nav_story: 'የህይወት ታሪክ',
+    nav_contact: 'እውቂያ',
+    nav_admin: 'ተቆጣጣሪ',
+    language: 'ቋንቋ',
+    hero_badge: 'ደራሲ · ታሪክ ተናጋሪ · ራኢ',
+    btn_explore: 'መጻሕፍትን ያስሱ',
+    btn_contact: 'ይገናኙን',
+    about_section_label: 'ሰላም',
+    about_intro: 'ዲርሪሳ ኤለሞ ከኢትዮጵያ አመጣጣን የሚወዳደር ደራሲ እና ታሪክ ተናጋሪ ነው። ሃገር ለሃገር መጻሕፍት ሪያዩ ስሪ ሕዝብ ያስሳልና ታሪክ ይጠብቃል። በሚነሶታ ያለው በ USA ውስጥ ለአሁኑ ገና በኦሮሞ ህዝብ ጥበብ እና የቅድመ ስቆ ሕሊና በልብ ይጠብቃል።',
+    stat_books: 'የታተሙ መጻሕፍት',
+    stat_years: 'ዓመታት ጻፍተሕ',
+    stat_location: 'Minnesota, USA',
+    stat_stories: 'ታሪኮች ሕብረት',
+    contact_heading: 'ይገናኙን',
+    contact_info_heading: 'የእውቂያ መረጃ',
+    contact_name_label: 'የእርስዎ ስም',
+    contact_email_label: 'ኢሜይል አድራሻ',
+    contact_msg_label: 'መልእክት',
+    contact_submit: 'መልእክት ላክ',
+    contact_owner: 'ዲርሪሳ ኤለሞ',
+    contact_owner_title: 'ደራሲ እና ሕዝበ ባህል ተወካይ',
+    contact_location: 'ቦታ',
+    contact_location_value: 'Minnesota, United States 🇺🇸',
+    contact_email: 'ኢሜይል',
+    contact_facebook: 'ፌስቡክ',
+    contact_follow: 'ፌስቡክ ላይ ይከተሉ',
+    book_heading: 'መጻሕፍት እና ህትመታ',
+    book_subtitle: 'የዲርሪሳ ኤለሞ ስራዎችን ያሳሱ',
+    book_empty: 'ገና መጻሕፍት ሌሎች ደርሶ ያውቃቹ',
+    book_empty_hint: 'ተቆጣጣሪ Dashboard ብታጠቀሙ መጻሕፍት ማከል ይችላሉ።',
+    history_heading: 'የህይወት ታሪክ',
+    history_subtitle: 'በጊዜ ውስጥ 여행',
+    history_empty: 'ገና የህይወት ክስተቶች ሌሎች ደርሶ ያውቃቹ',
+    history_empty_hint: 'ተቆጣጣሪ Dashboard ብታጠቀሙ ታሪክ ማከል ይችላሉ።',
+    admin_heading: 'ተቆጣጣሪ ቤት',
+    admin_subtitle: 'መጻሕፍት፣ ታሪክ እና ይዘት ያስተዳድሩ',
+    admin_books_tab: '📚 መጻሕፍት',
+    admin_history_tab: '📜 የህይወት ታሪክ',
+    admin_messages_tab: '💬 መልዕክቶች',
+    admin_add_book: 'አዲስ መጽሐፍ ያክሉ',
+    admin_book_title: 'የመጽሐፉ ስም',
+    admin_book_category: 'ምድብ',
+    admin_book_desc: 'መግለጫ',
+    admin_book_date: 'የታተመበት ቀን',
+    admin_book_submit: 'መጽሐፍ ያክሉ',
+    admin_add_history: 'አዲስ የህይወት ታሪክ ያክሉ',
+    admin_hist_title: 'የイベント ስም',
+    admin_hist_date: 'ዓመት/ጊዜ',
+    admin_hist_content: 'የታሪክ ይዘት',
+    admin_hist_submit: 'ታሪክ ያክሉ',
+    admin_messages: 'የእውቂያ መልዕክቶች',
+    admin_msg_empty: 'መልዕክት የለም',
+    delete_confirm: 'እቃውን ሰርዝ?',
+    delete_warning: 'ይህ ድርጊት ሊመልሰው አይችልም።',
+    delete_cancel: 'ሰርዝ ራስ ይዝ',
+    delete_confirm_btn: 'ሰርዝ',
+    toast_book_added: 'መጽሐፍ ታክሏል!',
+    toast_book_error: 'መጽሐፍ ማከል አልተቻለም።',
+    toast_hist_added: 'ታሪክ ታክሏል!',
+    toast_hist_error: 'ታሪክ ማከል አልተቻለም።',
+    toast_msg_sent: 'መልዕክት ተልክዷል! አመሰግናለሁ።',
+    toast_msg_error: 'መልዕክት መላክ አልተቻለም።',
+    toast_deleted: 'ተወግዷል።',
+    toast_deleted_error: 'ማحو አልተቻለም።',
+    toast_limit: 'ማከማቻ ገደብ ደርሳ ጨርሰዋል። በعض العناصر ይሰርዙ።',
+    footer_year: '© 2025 ዲርሪሳ ኤለሞ. ሁሉም መብት ተጠብቀው ነው።'
+  }
+};
+
+function applyTranslations() {
+  const t = translations[currentLang] || translations.en;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key]) el.textContent = t[key];
+  });
+}
+
+function changeLang(lang) {
+  if (translations[lang]) {
+    currentLang = lang;
+    document.getElementById('lang-select').value = lang;
+    applyTranslations();
+  }
+}
+
+// Auto-apply translations on load
+applyTranslations();
+
+let allData = [];
+let currentPage = 'home';
+let currentAdminTab = 'books';
+let deleteTarget = null;
+
+const defaultConfig = {
+  hero_title: 'Dirirsa Elemo',
+  hero_subtitle: 'Sharing stories, wisdom, and life experiences from the heart of the Oromo community — now based in Minnesota, America 🇺🇸',
+  about_heading: 'About Dirirsa',
+  book_title: 'Books & Publications',
+  contact_email: 'contact@dirirsaelemo.com',
+  admin_password: 'dirirsa123',
+  background_color: '#0a0f1a',
+  surface_color: '#ffffff',
+  text_color: '#0e1729',
+  primary_action_color: '#c9952c',
+  secondary_action_color: '#1a2d4a',
+  font_family: 'Playfair Display',
+  font_size: 16
+};
+
+let adminLoggedIn = false;
+
+// ===== ELEMENT SDK =====
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const c = { ...defaultConfig, ...config };
+    const el = (id) => document.getElementById(id);
+
+    el('hero-title').textContent = c.hero_title;
+    el('hero-subtitle').textContent = c.hero_subtitle;
+    el('about-heading-el').textContent = c.about_heading;
+    el('about-preview-heading').textContent = c.about_heading === defaultConfig.about_heading ? 'A Life Dedicated to Sharing Knowledge' : c.about_heading;
+    el('contact-email-display').textContent = c.contact_email;
+
+    // Colors
+    document.querySelectorAll('.hero-gradient').forEach(e => {
+      e.style.background = `linear-gradient(135deg, ${c.background_color} 0%, ${c.secondary_action_color} 50%, ${c.background_color} 100%)`;
+    });
+    document.querySelectorAll('.gold-gradient').forEach(e => {
+      e.style.background = `linear-gradient(135deg, ${c.primary_action_color}, ${lightenColor(c.primary_action_color, 40)}, ${c.primary_action_color})`;
+    });
+    el('main-footer').style.backgroundColor = c.background_color;
+
+    // Font
+    const ff = `${c.font_family}, Georgia, serif`;
+    document.querySelectorAll('.font-heading').forEach(e => e.style.fontFamily = ff);
+
+    // Font size
+    const bs = c.font_size;
+    document.querySelectorAll('h1').forEach(e => e.style.fontSize = `${bs * 2.5}px`);
+    document.querySelectorAll('h2').forEach(e => e.style.fontSize = `${bs * 1.5}px`);
+    document.querySelectorAll('p, a, span, label, input, textarea, button').forEach(e => {
+      if (!e.closest('h1') && !e.closest('h2') && !e.closest('h3')) {
+        // Don't override everything, just body text
+      }
+    });
+  },
+  mapToCapabilities: (config) => {
+    const c = { ...defaultConfig, ...config };
+    const makeColor = (key) => ({
+      get: () => c[key] || defaultConfig[key],
+      set: (v) => { c[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+    });
+    return {
+      recolorables: [
+        makeColor('background_color'),
+        makeColor('surface_color'),
+        makeColor('text_color'),
+        makeColor('primary_action_color'),
+        makeColor('secondary_action_color')
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => c.font_family || defaultConfig.font_family,
+        set: (v) => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => c.font_size || defaultConfig.font_size,
+        set: (v) => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    };
+  },
+  mapToEditPanelValues: (config) => {
+    const c = { ...defaultConfig, ...config };
+    return new Map([
+      ['hero_title', c.hero_title],
+      ['hero_subtitle', c.hero_subtitle],
+      ['about_heading', c.about_heading],
+      ['book_title', c.book_title],
+      ['contact_email', c.contact_email]
+    ]);
+  }
+});
+
+function lightenColor(hex, percent) {
+  const num = parseInt(hex.replace('#', ''), 16);
+  const r = Math.min(255, (num >> 16) + percent);
+  const g = Math.min(255, ((num >> 8) & 0xff) + percent);
+  const b = Math.min(255, (num & 0xff) + percent);
+  return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
+}
+
+// ===== DATA SDK =====
+const dataHandler = {
+  onDataChanged(data) {
+    allData = data;
+    renderBooks();
+    renderHeritage();
+    renderHistory();
+    renderAdminBooks();
+    renderAdminHeritage();
+    renderAdminHistory();
+    renderAdminMessages();
+    updateStats();
+  }
+};
+
+(async () => {
+  const r = await window.dataSdk.init(dataHandler);
+  if (!r.isOk) console.error('Data SDK init failed');
+})();
+
+// ===== NAVIGATION =====
+function navigateTo(page) {
+  document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
+  const target = document.getElementById('page-' + page);
+  if (target) { target.classList.remove('hidden'); }
+  currentPage = page;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Show/hide footer on admin
+  document.getElementById('main-footer').classList.toggle('hidden', page === 'admin');
+  lucide.createIcons();
+}
+
+// ===== ADMIN SECURITY =====
+function attemptAdminAccess() {
+  if (adminLoggedIn) {
+    navigateTo('admin');
+  } else {
+    const modal = document.getElementById('admin-login-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.getElementById('admin-password-input').focus();
+    document.getElementById('admin-error-msg').classList.add('hidden');
+  }
+}
+
+function verifyAdminPassword() {
+  const inputPassword = document.getElementById('admin-password-input').value;
+  const correctPassword = window.elementSdk.config.admin_password || defaultConfig.admin_password;
+  
+  if (inputPassword === correctPassword) {
+    adminLoggedIn = true;
+    closeAdminLogin();
+    navigateTo('admin');
+  } else {
+    const errorMsg = document.getElementById('admin-error-msg');
+    errorMsg.textContent = '❌ Incorrect password. Try again.';
+    errorMsg.classList.remove('hidden');
+    document.getElementById('admin-password-input').value = '';
+  }
+}
+
+function closeAdminLogin() {
+  const modal = document.getElementById('admin-login-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  document.getElementById('admin-password-input').value = '';
+  document.getElementById('admin-error-msg').classList.add('hidden');
+}
+
+// Allow Enter key to submit password
+document.addEventListener('keypress', function(e) {
+  const modal = document.getElementById('admin-login-modal');
+  if (modal && !modal.classList.contains('hidden') && e.key === 'Enter') {
+    verifyAdminPassword();
+  }
+});
+
+function toggleMobileMenu() {
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+
+function showToast(key, type = 'success') {
+  const t = translations[currentLang] || translations.en;
+  const msg = t[key] || key;
+  const toastEl = document.getElementById('toast');
+  toastEl.textContent = msg;
+  toastEl.className = `toast toast-${type} show`;
+  setTimeout(() => toastEl.classList.remove('show'), 3000);
+}
+
+// ===== ADMIN TABS =====
+function setAdminTab(tab) {
+  currentAdminTab = tab;
+  document.querySelectorAll('.admin-tab').forEach(b => {
+    b.className = 'admin-tab px-6 py-2.5 rounded-full text-sm font-semibold transition whitespace-nowrap bg-white text-navy-600 hover:bg-gold-100';
+  });
+  document.getElementById('admin-tab-' + tab).className = 'admin-tab px-6 py-2.5 rounded-full text-sm font-semibold transition whitespace-nowrap bg-gold-500 text-navy-900';
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+  document.getElementById('admin-panel-' + tab).classList.remove('hidden');
+  lucide.createIcons();
+}
+
+// ===== RENDER FUNCTIONS =====
+function getByType(type) { return allData.filter(d => d.type === type); }
+
+function renderBooks() {
+  const books = getByType('book');
+  const list = document.getElementById('books-list');
+  const empty = document.getElementById('books-empty');
+  if (!books.length) { list.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  const existingMap = new Map([...list.children].map(el => [el.dataset.id, el]));
+  const fragment = document.createDocumentFragment();
+  books.forEach(b => {
+    let el = existingMap.get(b.__backendId);
+    if (el) {
+      el.querySelector('.book-title').textContent = b.title;
+      el.querySelector('.book-desc').textContent = b.content;
+      el.querySelector('.book-cat').textContent = b.category || 'General';
+      el.querySelector('.book-date').textContent = b.date || '';
+      existingMap.delete(b.__backendId);
+    } else {
+      el = document.createElement('div');
+      el.dataset.id = b.__backendId;
+      el.className = 'card-hover bg-white rounded-2xl shadow-sm overflow-hidden border border-navy-100';
+      el.innerHTML = `
+        <div class="h-3 gold-gradient"></div>
+        <div class="p-6">
+          <span class="book-cat text-xs font-semibold text-gold-600 bg-gold-50 px-3 py-1 rounded-full">${b.category || 'General'}</span>
+          <h3 class="book-title font-heading text-lg font-bold text-navy-900 mt-3 mb-2">${b.title}</h3>
+          <p class="book-desc text-navy-500 text-sm leading-relaxed line-clamp-3">${b.content}</p>
+          <p class="book-date text-navy-400 text-xs mt-3">${b.date || ''}</p>
+        </div>`;
+      fragment.appendChild(el);
+    }
+  });
+  existingMap.forEach(el => el.remove());
+  list.appendChild(fragment);
+  document.getElementById('stat-books').textContent = books.length;
+}
+
+function renderHeritage() {
+  const items = getByType('heritage');
+  const list = document.getElementById('heritage-list');
+  const empty = document.getElementById('heritage-empty');
+  if (!items.length) { list.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  const existingMap = new Map([...list.children].map(el => [el.dataset.id, el]));
+  const fragment = document.createDocumentFragment();
+  items.forEach(h => {
+    let el = existingMap.get(h.__backendId);
+    if (el) {
+      el.querySelector('.heritage-title').textContent = h.title;
+      el.querySelector('.heritage-desc').textContent = h.content;
+      el.querySelector('.heritage-cat').textContent = h.category || 'Tradition';
+      el.querySelector('.heritage-date').textContent = h.date || '';
+      existingMap.delete(h.__backendId);
+    } else {
+      el = document.createElement('div');
+      el.dataset.id = h.__backendId;
+      el.className = 'card-hover bg-white rounded-2xl shadow-sm overflow-hidden border border-navy-100';
+      el.innerHTML = `
+        <div class="h-3 gold-gradient"></div>
+        <div class="p-6">
+          <span class="heritage-cat text-xs font-semibold text-gold-600 bg-gold-50 px-3 py-1 rounded-full">${h.category || 'Tradition'}</span>
+          <h3 class="heritage-title font-heading text-lg font-bold text-navy-900 mt-3 mb-2">${h.title}</h3>
+          <p class="heritage-desc text-navy-500 text-sm leading-relaxed line-clamp-3">${h.content}</p>
+          <p class="heritage-date text-navy-400 text-xs mt-3">${h.date || ''}</p>
+        </div>`;
+      fragment.appendChild(el);
+    }
+  });
+  existingMap.forEach(el => el.remove());
+  list.appendChild(fragment);
+}
+
+function renderHistory() {
+  const items = getByType('history').sort((a,b) => (a.date||'').localeCompare(b.date||''));
+  const list = document.getElementById('history-list');
+  const empty = document.getElementById('history-empty');
+  if (!items.length) { list.innerHTML = '<div class="timeline-line"></div>'; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  let html = '<div class="timeline-line"></div>';
+  items.forEach(item => {
+    html += `<div class="relative"><div class="timeline-dot"></div>
+      <div class="bg-navy-50 rounded-xl p-5 border border-navy-100">
+        <span class="text-gold-600 font-semibold text-sm">${item.date || ''}</span>
+        <h3 class="font-heading text-lg font-bold text-navy-900 mt-1">${item.title}</h3>
+        <p class="text-navy-600 text-sm mt-2 leading-relaxed">${item.content}</p>
+      </div></div>`;
+  });
+  list.innerHTML = html;
+}
+
+function renderAdminBooks() {
+  const books = getByType('book');
+  const c = document.getElementById('admin-books-list');
+  c.innerHTML = books.map(b => `
+    <div class="bg-white rounded-xl p-4 flex items-center justify-between gap-4 shadow-sm">
+      <div class="min-w-0">
+        <p class="font-semibold text-navy-900 truncate">${b.title}</p>
+        <p class="text-navy-400 text-xs">${b.category || 'General'} · ${b.date || ''}</p>
+      </div>
+      <button onclick="requestDelete('${b.__backendId}')" class="text-red-400 hover:text-red-600 flex-shrink-0 p-2"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+    </div>`).join('');
+  lucide.createIcons();
+}
+
+function renderAdminHeritage() {
+  const items = getByType('heritage');
+  const c = document.getElementById('admin-heritage-list');
+  c.innerHTML = items.map(h => `
+    <div class="bg-white rounded-xl p-4 flex items-center justify-between gap-4 shadow-sm">
+      <div class="min-w-0">
+        <p class="font-semibold text-navy-900 truncate">${h.title}</p>
+        <p class="text-navy-400 text-xs">${h.category || 'Tradition'} · ${h.date || ''}</p>
+      </div>
+      <button onclick="requestDelete('${h.__backendId}')" class="text-red-400 hover:text-red-600 flex-shrink-0 p-2"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+    </div>`).join('');
+  lucide.createIcons();
+}
+
+function renderAdminHistory() {
+  const items = getByType('history');
+  const c = document.getElementById('admin-history-list');
+  c.innerHTML = items.map(h => `
+    <div class="bg-white rounded-xl p-4 flex items-center justify-between gap-4 shadow-sm">
+      <div class="min-w-0">
+        <p class="font-semibold text-navy-900 truncate">${h.title}</p>
+        <p class="text-navy-400 text-xs">${h.date || ''}</p>
+      </div>
+      <button onclick="requestDelete('${h.__backendId}')" class="text-red-400 hover:text-red-600 flex-shrink-0 p-2"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+    </div>`).join('');
+  lucide.createIcons();
+}
+
+function renderAdminMessages() {
+  const msgs = getByType('message');
+  const c = document.getElementById('admin-messages-list');
+  const empty = document.getElementById('messages-empty');
+  if (!msgs.length) { c.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  c.innerHTML = msgs.map(m => `
+    <div class="bg-white rounded-xl p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-2">
+        <p class="font-semibold text-navy-900">${m.title}</p>
+        <button onclick="requestDelete('${m.__backendId}')" class="text-red-400 hover:text-red-600 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+      </div>
+      <p class="text-navy-400 text-xs mb-2">${m.category || ''} · ${m.date || ''}</p>
+      <p class="text-navy-600 text-sm">${m.content}</p>
+    </div>`).join('');
+  lucide.createIcons();
+}
+
+function updateStats() {
+  const books = getByType('book');
+  document.getElementById('stat-books').textContent = books.length;
+}
+
+// ===== FORM HANDLERS =====
+async function handleBookSubmit(e) {
+  e.preventDefault();
+  if (allData.length >= 999) { showToast('toast_limit', 'error'); return; }
+  const btn = document.getElementById('book-submit-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  const result = await window.dataSdk.create({
+    type: 'book',
+    title: document.getElementById('book-title').value,
+    content: document.getElementById('book-desc').value,
+    category: document.getElementById('book-category').value || 'General',
+    date: document.getElementById('book-date').value || '',
+    visible: true,
+    language: currentLang
+  });
+  btn.disabled = false; btn.textContent = translations[currentLang]['admin_book_submit'];
+  if (result.isOk) { showToast('toast_book_added'); document.getElementById('book-form').reset(); }
+  else showToast('toast_book_error', 'error');
+}
+
+async function handleHeritageSubmit(e) {
+  e.preventDefault();
+  if (allData.length >= 999) { showToast('toast_limit', 'error'); return; }
+  const btn = document.getElementById('heritage-submit-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  const result = await window.dataSdk.create({
+    type: 'heritage',
+    title: document.getElementById('heritage-title').value,
+    content: document.getElementById('heritage-desc').value,
+    category: document.getElementById('heritage-category').value || 'Tradition',
+    date: document.getElementById('heritage-date').value || '',
+    visible: true,
+    language: currentLang
+  });
+  btn.disabled = false; btn.textContent = translations[currentLang]['admin_heritage_submit'];
+  if (result.isOk) { showToast('toast_heritage_added'); document.getElementById('heritage-form').reset(); }
+  else showToast('toast_heritage_error', 'error');
+}
+
+async function handleHistorySubmit(e) {
+  e.preventDefault();
+  if (allData.length >= 999) { showToast('toast_limit', 'error'); return; }
+  const btn = document.getElementById('hist-submit-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  const result = await window.dataSdk.create({
+    type: 'history',
+    title: document.getElementById('hist-title').value,
+    content: document.getElementById('hist-content').value,
+    category: '',
+    date: document.getElementById('hist-date').value || '',
+    visible: true,
+    language: currentLang
+  });
+  btn.disabled = false; btn.textContent = translations[currentLang]['admin_hist_submit'];
+  if (result.isOk) { showToast('toast_hist_added'); document.getElementById('history-form').reset(); }
+  else showToast('toast_hist_error', 'error');
+}
+
+async function handleContactSubmit(e) {
+  e.preventDefault();
+  if (allData.length >= 999) { showToast('toast_limit', 'error'); return; }
+  const btn = document.getElementById('contact-submit-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  const result = await window.dataSdk.create({
+    type: 'message',
+    title: document.getElementById('cf-name').value,
+    content: document.getElementById('cf-message').value,
+    category: document.getElementById('cf-email').value,
+    date: new Date().toISOString(),
+    visible: true,
+    language: currentLang
+  });
+  btn.disabled = false; btn.textContent = translations[currentLang]['contact_submit'];
+  if (result.isOk) { showToast('toast_msg_sent'); document.getElementById('contact-form').reset(); }
+  else showToast('toast_msg_error', 'error');
+}
+
+// ===== DELETE =====
+function requestDelete(id) {
+  deleteTarget = allData.find(d => d.__backendId === id);
+  if (!deleteTarget) return;
+  const modal = document.getElementById('delete-modal');
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+  document.getElementById('confirm-delete-btn').onclick = confirmDelete;
+  lucide.createIcons();
+}
+
+function closeDeleteModal() {
+  const modal = document.getElementById('delete-modal');
+  modal.classList.add('hidden'); modal.classList.remove('flex');
+  deleteTarget = null;
+}
+
+async function confirmDelete() {
+  if (!deleteTarget) return;
+  const btn = document.getElementById('confirm-delete-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
+  const result = await window.dataSdk.delete(deleteTarget);
+  btn.disabled = false; btn.textContent = translations[currentLang]['delete_confirm_btn'];
+  closeDeleteModal();
+  if (result.isOk) showToast('toast_deleted');
+  else showToast('toast_deleted_error', 'error');
+}
+
+// ===== NAV SCROLL EFFECT =====
+document.getElementById('app-wrapper').addEventListener('scroll', function() {
+  const nav = document.getElementById('main-nav');
+  if (this.scrollTop > 60) {
+    nav.style.background = 'rgba(10,15,26,0.95)';
+    nav.style.backdropFilter = 'blur(12px)';
+  } else {
+    nav.style.background = 'transparent';
+    nav.style.backdropFilter = 'none';
+  }
+});
+
+// Init icons
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e679b908449f7f3',t:'MTc3NTIxNDQyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
